@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Campus Lost &amp; Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="masthead">
+    <h1>Lost something on campus?<br />Post it. Someone may have it.</h1>
+    <p id="stats" class="stats" aria-live="polite">Loading board…</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="post-h">
+      <h2 id="post-h">Post an item</h2>
+      <form id="item-form" novalidate>
+        <fieldset class="type-toggle">
+          <legend>This item is</legend>
+          <label><input type="radio" name="type" value="lost" checked /> Lost</label>
+          <label><input type="radio" name="type" value="found" /> Found</label>
+        </fieldset>
+        <label>Item name <input name="title" maxlength="80" placeholder="Black umbrella" required /></label>
+        <label>Where <input name="location" maxlength="80" placeholder="Library, 2nd floor" required /></label>
+        <label>Details <textarea name="description" maxlength="300" rows="3" placeholder="Anything that helps identify it"></textarea></label>
+        <label>How to reach you <input name="contact" maxlength="80" placeholder="Email or Messenger name" required /></label>
+        <button type="submit">Post item</button>
+        <p id="form-msg" class="msg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="board-h">
+      <div class="board-head">
+        <h2 id="board-h">The board</h2>
+        <select id="filter" aria-label="Filter items">
+          <option value="">All items</option>
+          <option value="lost">Lost only</option>
+          <option value="found">Found only</option>
+        </select>
+      </div>
+      <div id="matches"></div>
+      <ul id="items" class="items"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
